@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viral Architecture System™ — 2,000,000 Гледания Гарантирано</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8CC85;
+    --dark: #050505;
+    --dark-2: #0D0D0D;
+    --dark-3: #141414;
+    --dark-card: #111111;
+    --text: #E8E4DC;
+    --muted: #8A8480;
+    --red-accent: #C0392B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  h1, h2, h3, .display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.03em; line-height: 1; }
+  em { font-family: 'Playfair Display', serif; font-style: italic; color: var(--gold-light); }
+
+  .gold { color: var(--gold); }
+  .gold-light { color: var(--gold-light); }
+  .muted { color: var(--muted); }
+
+  /* ─── LAYOUT ─── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+  .container--wide { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  section { padding: 100px 0; position: relative; }
+
+  /* ─── DIVIDERS ─── */
+  .divider {
+    width: 80px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 24px 0;
+  }
+  .divider--center { margin: 24px auto; }
+
+  /* ─── BUTTONS ─── */
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.25rem;
+    letter-spacing: 0.08em;
+    padding: 18px 48px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(201,168,76,0.4); }
+  .btn-primary:hover::after { opacity: 0.1; }
+
+  .btn-ghost {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    padding: 14px 36px;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+    background: transparent;
+  }
+  .btn-ghost:hover { background: var(--gold); color: var(--dark); }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(5,5,5,0.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 140px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%; left: -10%;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: -5%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(192,57,43,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 30px; height: 1px; background: var(--gold);
+  }
+
+  .hero h1 {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.92;
+    margin-bottom: 32px;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    max-width: 680px;
+    color: #B8B2AA;
+    line-height: 1.75;
+    margin-bottom: 48px;
+  }
+
+  .hero-sub strong { color: var(--text); font-weight: 600; }
+
+  .hero-trust {
+    display: flex; gap: 40px; flex-wrap: wrap;
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .trust-item { text-align: left; }
+  .trust-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .trust-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+  /* ─── PROBLEM SECTION ─── */
+  .problem { background: var(--dark-2); }
+  .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 60px; }
+  .problem-item { padding: 32px; border-left: 2px solid rgba(192,57,43,0.4); }
+  .problem-item h4 { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--text); margin-bottom: 12px; }
+  .problem-item p { color: var(--muted); font-size: 0.95rem; }
+
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px; display: block;
+  }
+  .section-title { font-size: clamp(2.5rem, 5vw, 4.5rem); margin-bottom: 20px; }
+  .section-sub { font-size: 1.1rem; color: var(--muted); max-width: 600px; line-height: 1.7; }
+
+  /* ─── BIG QUOTE ─── */
+  .big-quote {
+    background: var(--dark-3);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 80px 0;
+    text-align: center;
+  }
+  .big-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+    font-style: italic;
+    color: var(--text);
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.4;
+  }
+  .big-quote cite { display: block; font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.85rem; letter-spacing: 0.1em; color: var(--muted); margin-top: 20px; }
+
+  /* ─── SOLUTION ─── */
+  .solution { background: var(--dark); }
+
+  .analogy-box {
+    background: var(--dark-card);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 48px;
+    margin: 60px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .analogy-box::before {
+    content: '"';
+    position: absolute; top: -20px; left: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem;
+    color: rgba(201,168,76,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .analogy-box h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--gold-light); margin-bottom: 16px; }
+  .analogy-box p { color: #A8A29A; line-height: 1.8; }
+  .analogy-box p + p { margin-top: 12px; }
+
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+  .pillar {
+    background: var(--dark-card);
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 36px 28px;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .pillar:hover { border-color: rgba(201,168,76,0.4); }
+  .pillar-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    position: absolute; top: 20px; right: 24px;
+  }
+  .pillar h4 { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--gold-light); margin-bottom: 12px; }
+  .pillar p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+  /* ─── COMPARISON TABLE ─── */
+  .comparison { background: var(--dark-2); }
+  .comp-table { width: 100%; border-collapse: collapse; margin-top: 60px; }
+  .comp-table th {
+    padding: 20px 24px;
+    text-align: left;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.05em;
+  }
+  .comp-table th:first-child { color: var(--muted); border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .comp-table th:nth-child(2) { background: rgba(192,57,43,0.08); color: #C0392B; border-bottom: 1px solid rgba(192,57,43,0.2); }
+  .comp-table th:nth-child(3) { background: rgba(201,168,76,0.08); color: var(--gold); border-bottom: 1px solid rgba(201,168,76,0.3); }
+  .comp-table td {
+    padding: 16px 24px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+  }
+  .comp-table td:first-child { color: var(--muted); font-weight: 500; }
+  .comp-table td:nth-child(2) { background: rgba(192,57,43,0.04); color: #A0726A; }
+  .comp-table td:nth-child(3) { background: rgba(201,168,76,0.04); color: #B8A070; }
+  .comp-table tr:hover td:nth-child(2) { background: rgba(192,57,43,0.08); }
+  .comp-table tr:hover td:nth-child(3) { background: rgba(201,168,76,0.1); }
+  .check { color: var(--gold); font-size: 1.1rem; }
+  .cross { color: #C0392B; font-size: 1.1rem; }
+
+  /* ─── PROCESS ─── */
+  .process { background: var(--dark); }
+  .process-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 60px; position: relative; }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 48px; left: calc(16.66% + 40px); right: calc(16.66% + 40px);
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), rgba(201,168,76,0.3), var(--gold));
+  }
+  .step { padding: 0 32px; text-align: center; }
+  .step-icon {
+    width: 96px; height: 96px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--gold);
+    background: var(--dark-card);
+    position: relative; z-index: 1;
+  }
+  .step h4 { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--text); margin-bottom: 12px; }
+  .step p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+  /* ─── FAQ ─── */
+  .faq { background: var(--dark-2); }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 60px; }
+  .faq-item {
+    background: var(--dark-card);
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 36px 32px;
+    transition: border-color 0.3s;
+  }
+  .faq-item:hover { border-color: rgba(201,168,76,0.3); }
+  .faq-objection {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--red-accent); margin-bottom: 8px;
+  }
+  .faq-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding-bottom: 16px;
+  }
+  .faq-claim {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.03em;
+    margin-bottom: 8px;
+  }
+  .faq-proof { font-size: 0.9rem; color: #9A9590; line-height: 1.7; margin-bottom: 12px; }
+  .faq-benefit {
+    font-size: 0.85rem;
+    color: var(--text);
+    background: rgba(201,168,76,0.07);
+    padding: 10px 14px;
+    border-left: 2px solid var(--gold);
+  }
+
+  /* ─── FINAL CTA ─── */
+  .final-cta {
+    background: var(--dark);
+    text-align: center;
+    padding: 140px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .final-cta h2 { font-size: clamp(3rem, 7vw, 6rem); margin-bottom: 20px; }
+  .final-cta p { font-size: 1.1rem; color: var(--muted); max-width: 560px; margin: 0 auto 48px; }
+  .cta-guarantee {
+    margin-top: 28px;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cta-guarantee span { color: var(--gold); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark-2);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 40px 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * { animation: fadeUp 0.8s ease both; }
+  .hero .hero-eyebrow { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.25s; }
+  .hero .hero-sub { animation-delay: 0.4s; }
+  .hero .btn-primary { animation-delay: 0.55s; }
+  .hero .hero-trust { animation-delay: 0.7s; }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    section { padding: 70px 0; }
+    .hero { padding: 120px 0 60px; }
+    .hero h1 { font-size: 3.2rem; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .pillars { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; gap: 48px; }
+    .process-steps::before { display: none; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .comp-table { font-size: 0.82rem; }
+    .comp-table th, .comp-table td { padding: 12px 14px; }
+    .analogy-box { padding: 32px 24px; }
+    .hero-trust { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">VAS™</div>
+  <a href="#cta" class="btn-ghost">Безплатен Анализ</a>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Viral Architecture System™</div>
+    <h1>Твоят бранд заслужава<br>вниманието, което<br><em>конкурентите ти крадат.</em></h1>
+    <p class="hero-sub">
+      Най-накрая е възможно да доминирате вниманието в нишата си с <strong>2,000,000 стратегически гледания</strong> — БЕЗ да танцувате пред камерата, БЕЗ да прекарвате по 5 часа в сложен монтаж и БЕЗ да се чудите всяка сутрин какво е „модерно" в TikTok.
+    </p>
+    <a href="#cta" class="btn-primary">Заяви Безплатен Viral Potential Анализ →</a>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <div class="trust-num">2M+</div>
+        <div class="trust-label">Гарантирани гледания</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">90</div>
+        <div class="trust-label">Дни до резултат</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">0</div>
+        <div class="trust-label">Танци. Клипове. Тренд-чейсинг.</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">100%</div>
+        <div class="trust-label">Базирано на данни</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PROBLEM
+══════════════════════════════════════════ -->
+<section class="problem">
+  <div class="container">
+    <span class="section-label reveal">Проблемът</span>
+    <h2 class="section-title reveal">Невидимият експерт<br>е <em>мъртъв</em> експерт.</h2>
+    <p class="section-sub reveal">Имаш знанията. Имаш резултатите. Клиентите ти са доволни. Но пазарът — не знае за теб. А незнанието има цена.</p>
+    <div class="divider reveal"></div>
+    <div class="problem-grid">
+      <div class="problem-item reveal">
+        <h4>Публикуваш. Никой не реагира.</h4>
+        <p>Харчиш часове в създаване на съдържание, което алгоритъмът погребва в рамките на 24 часа. Нулева видимост. Нулева инерция. Само разочарование.</p>
+      </div>
+      <div class="problem-item reveal">
+        <h4>Рекламите изяждат бюджет без ROI.</h4>
+        <p>Платена реклама без органичен авторитет е като да наливаш вода в решето. Плащаш за клик. Не за доверие. А продава само доверието.</p>
+      </div>
+      <div class="problem-item reveal">
+        <h4>Конкурентите ти изглеждат по-добри.</h4>
+        <p>Не защото са по-добри. Защото са по-видими. Видимостта е нов авторитет. Хората купуват от тези, които виждат — не от тези, за които са чували.</p>
+      </div>
+      <div class="problem-item reveal">
+        <h4>Нямаш нито минута за „content strategy".</h4>
+        <p>Ти управляваш бизнес, не агенция. Идеята да седиш и да снимаш танцуващи клипове е физически болезнена. Разбираме. Затова не ти го искаме.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     BIG QUOTE
+══════════════════════════════════════════ -->
+<div class="big-quote">
+  <div class="container">
+    <blockquote>
+      „Вирусността не е случайност. Тя е архитектура."
+    </blockquote>
+    <cite>— Принципът зад Viral Architecture System™</cite>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SOLUTION — THE NEW WAY
+══════════════════════════════════════════ -->
+<section class="solution">
+  <div class="container">
+    <span class="section-label reveal">Новият начин</span>
+    <h2 class="section-title reveal">Представи Viral<br>Architecture System™</h2>
+    <p class="section-sub reveal">Не поредната „маркетинг стратегия". Инженерна система, проектирана да завземе вниманието — математически, предвидимо, мащабируемо.</p>
+
+    <div class="analogy-box reveal">
+      <h3>Водопроводът срещу кофите с вода</h3>
+      <p>Повечето хора носят вода с кофи. Качват клип. Чакат. Нищо не се случва. Носят следващата кофа. После спират. Защото е изтощително.</p>
+      <p>Viral Architecture System™ изгражда <strong style="color: var(--gold-light);">водопровода</strong>. Системата, която тече постоянно — докато ти се занимаваш с бизнеса си. Не разчиташ на вдъхновение. Не гадаеш какво е „вирусно" тази седмица. Системата работи по математика, не по настроение.</p>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="pillar-num">01</div>
+        <h4>Hook Engineering™</h4>
+        <p>Първите 3 секунди определят всичко. Инженерираме откачания по доказани когнитивни тригери — любопитство, противоречие, идентификация. Алгоритъмът получава сигнал. Ти получаваш гледания.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-num">02</div>
+        <h4>Математически Retention модел</h4>
+        <p>Всяка секунда от клипа е проектирана да задържа. Използваме retention криви и pattern interrupts, за да намалим drop-off-а под индустрия стандарта. Повече гледания = повече reach = повече клиенти.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-num">03</div>
+        <h4>Authority Amplification</h4>
+        <p>Не просто гледания — позициониране. Всяко видео е проектирано да укрепи твоя авторитет, да генерира DM-и от квалифицирани лийдове и да конвертира зрители в купувачи.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     COMPARISON TABLE
+══════════════════════════════════════════ -->
+<section class="comparison">
+  <div class="container--wide">
+    <span class="section-label reveal">Сравнение</span>
+    <h2 class="section-title reveal">Старите начини<br>срещу <em>новия начин</em></h2>
+    <div class="divider reveal"></div>
+
+    <table class="comp-table reveal">
+      <thead>
+        <tr>
+          <th>Категория</th>
+          <th>❌ Старият начин</th>
+          <th>✦ Viral Architecture System™</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Стратегия</td>
+          <td>Надявай се да стане вирусно. Копирай тренда. Пробвай пак.</td>
+          <td>Математически модел. Hook формули. Данни от 1000+ клипа.</td>
+        </tr>
+        <tr>
+          <td>Реклама</td>
+          <td>$3,000+/месец за Meta Ads без органичен авторитет</td>
+          <td>Органично доминиране. Достигаш студена аудитория без рекламен бюджет.</td>
+        </tr>
+        <tr>
+          <td>Продукция</td>
+          <td>Евтин монтажист от Fiverr — без стратегия, без резултати</td>
+          <td>Пълна продукция + стратегия + оптимизация. Ти само говориш.</td>
+        </tr>
+        <tr>
+          <td>Твоето време</td>
+          <td>5–10 часа/седмично за снимане, монтаж, публикуване</td>
+          <td>45 минути/месец. Запис на суровото съдържание — всичко друго е наше.</td>
+        </tr>
+        <tr>
+          <td>Резултати</td>
+          <td>Стотици гледания. Нулев engagement. Нулева конверсия.</td>
+          <td>2,000,000 стратегически гледания. Измерими лийдове. Авторитет.</td>
+        </tr>
+        <tr>
+          <td>Предвидимост</td>
+          <td>Никаква. Зависи от алгоритъма и „вдъхновението".</td>
+          <td>Системна. Гарантирана. Базирана на данни — не на късмет.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PROCESS
+══════════════════════════════════════════ -->
+<section class="process">
+  <div class="container">
+    <span class="section-label reveal">Процесът</span>
+    <h2 class="section-title reveal">Как се случва<br>вирусността — <em>системно</em></h2>
+    <p class="section-sub reveal">Три фази. Безкрайна инерция.</p>
+
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-icon">⚡</div>
+        <h4>Hook Engineering</h4>
+        <p>Анализираме нишата ти, конкурентите и аудиторията. Изграждаме hook библиотека от доказани формули. Всеки клип започва с капан за вниманието.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-icon">🎯</div>
+        <h4>Story Architecture</h4>
+        <p>Структурираме съдържанието по retention модели. Пишем скриптовете. Монтираме, оптимизираме. Ти само говориш — 45 минути на месец.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-icon">📈</div>
+        <h4>Scale & Compound</h4>
+        <p>Публикуваме, анализираме данните, удвояваме победителите. Всяко видео захранва следващото. Авторитетът се натрупва. Алгоритъмът те награждава.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FAQ — OBJECTION HANDLING
+══════════════════════════════════════════ -->
+<section class="faq">
+  <div class="container">
+    <span class="section-label reveal">Защо това не е поредната маркетинг услуга</span>
+    <h2 class="section-title reveal">Отговорите на<br>въпросите, които<br><em>вероятно имаш</em></h2>
+    <div class="divider reveal"></div>
+
+    <div class="faq-grid">
+
+      <!-- ЦЕНА -->
+      <div class="faq-item reveal">
+        <div class="faq-objection">Възражение #1 — Цена</div>
+        <h4>"Звучи скъпо. Не мога да си го позволя."</h4>
+        <div class="faq-claim">ЦЕНАТА НЕ Е РАЗХОД. ТЯ Е ИНВЕСТИЦИЯ С ИЗМЕРИМА ВЪЗВРАЩАЕМОСТ.</div>
+        <p class="faq-proof">Един затворен high-ticket клиент от вирусно видео възвръща инвестицията многократно. Алтернативата — Meta Ads без авторитет — те коства $3,000+/месец за студен трафик, без да изграждаш нищо трайно. Ние изграждаме актив, не харчим бюджет.</p>
+        <div class="faq-benefit">→ Един клиент от органично reach = покрити разходи + печалба. Следващите 1,999,999 гледания са чиста позиция.</div>
+      </div>
+
+      <!-- ВРЕМЕ ЗА СНИМАНЕ -->
+      <div class="faq-item reveal">
+        <div class="faq-objection">Възражение #2 — Нямам Време</div>
+        <h4>"Нямам когато да снимам. График е пълен."</h4>
+        <div class="faq-claim">45 МИНУТИ НА МЕСЕЦ. ТОЛКОВА Е ВСИЧКО, КОЕТО ИСКАМЕ.</div>
+        <p class="faq-proof">Пишем скриптовете. Казваме ти точно какво да кажеш. Ти записваш суровото видео от телефона. Ние правим останалото — монтаж, субтитри, публикуване, анализ, оптимизация. Системата е изградена за заети хора — защото точно за тях работи.</p>
+        <div class="faq-benefit">→ По-малко ангажираност от един обяд с клиент. Повече влияние от цял отдел по маркетинг.</div>
+      </div>
+
+      <!-- ЛИПСА НА ОПИТ ПРЕД КАМЕРА -->
+      <div class="faq-item reveal">
+        <div class="faq-objection">Възражение #3 — Срамувам се от камерата</div>
+        <h4>"Не съм добър пред камера. Изглеждам странно."</h4>
+        <div class="faq-claim">АВТЕНТИЧНОСТТА ПРОДАВА ПОВЕЧЕ ОТ ПЕРФЕКЦИЯТА.</div>
+        <p class="faq-proof">Хората не купуват от AI полирани образи. Купуват от хора, на които вярват. Работим с ролевата ти идентичност и ти даваме framework, в който говориш естествено. Плюс: монтажът покрива неуверените паузи. Никой не вижда опитите — само финалния резултат.</p>
+        <div class="faq-benefit">→ Клиентите ни с нула опит пред камера достигат до по-висок engagement — защото истинността бие продукцията.</div>
+      </div>
+
+      <!-- СКЕПТИЦИЗЪМ КЪМ ГЛЕДАНИЯТА -->
+      <div class="faq-item reveal">
+        <div class="faq-objection">Възражение #4 — Гледанията са Суета</div>
+        <h4>"2M гледания звучи като vanity metric. Колко клиенти ще донесе?"</h4>
+        <div class="faq-claim">СТРАТЕГИЧЕСКИТЕ ГЛЕДАНИЯ КОНВЕРТИРАТ. СЛУЧАЙНИТЕ — НЕ.</div>
+        <p class="faq-proof">Разликата е в архитектурата. Всяко видео е проектирано с CTA логика, authority positioning и pain-point таргетиране. Не гоним views — гоним квалифицирана аудитория. Проследяваме DM-и, профилни посещения и конверсии — не само числото.</p>
+        <div class="faq-benefit">→ 2M зрители, от които 0.1% стават лийдове = 2,000 потенциални клиента. Математиката работи.</div>
+      </div>
+
+      <!-- СТРАХ ОТ ХЕЙТЪРИ -->
+      <div class="faq-item reveal">
+        <div class="faq-objection">Възражение #5 — Хейтъри и Критика</div>
+        <h4>"Страхувам се от негативни коментари. Не искам публичност."</h4>
+        <div class="faq-claim">ХЕЙТЪРИТЕ СА ДОКАЗАТЕЛСТВО, ЧЕ СТЕ ДОСТИГНАЛИ ДО НОВА АУДИТОРИЯ.</div>
+        <p class="faq-proof">Никой не хейтва ирелевантните. Критиката означава видимост — и алгоритъмът я третира като engagement. Управляваме коментарния раздел стратегически. Знаем кое да игнорираме и кое да усилим. А позиционирането ти е проектирано да привлича правилните хора и отблъсква неподходящите.</p>
+        <div class="faq-benefit">→ Един конструктивен отговор на хейтър е станал вирусен сам по себе си. Учим те как.</div>
+      </div>
+
+      <!-- BONUS -->
+      <div class="faq-item reveal">
+        <div class="faq-objection">Бонус въпрос</div>
+        <h4>"Работило ли е това за някой в моята ниша?"</h4>
+        <div class="faq-claim">СИСТЕМАТА Е АГНОСТИЧНА КЪМ НИШАТА. ПСИХОЛОГИЯТА НА ВНИМАНИЕТО Е УНИВЕРСАЛНА.</div>
+        <p class="faq-proof">Hook Engineering и retention моделите работят в coaching, консалтинг, медицина, право, финанси, недвижими имоти и e-commerce. Не продаваме тренд — продаваме система, базирана на когнитивна наука. Правим задълбочен Viral Potential анализ преди старт, за да картираме точната стратегия за нишата ти.</p>
+        <div class="faq-benefit">→ Безплатният анализ разкрива точно какъв потенциал има твоят бранд. Без обвързване.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FINAL CTA
+══════════════════════════════════════════ -->
+<section class="final-cta" id="cta">
+  <div class="container">
+    <span class="section-label reveal" style="display: block; margin-bottom: 16px;">Следващата стъпка</span>
+    <h2 class="section-title reveal">Готов ли си да спреш<br>да си <em>невидим</em>?</h2>
+    <p class="reveal">Заяви безплатен Viral Potential Анализ. В рамките на 30 минути ще разбереш точно какъв органичен reach е постижим за твоя бранд — и каква стратегия го отключва.</p>
+    <a href="#" class="btn-primary reveal">Заяви Безплатен Анализ на Viral Potential →</a>
+    <div class="cta-guarantee reveal">
+      <span>Без обвързване.</span> · Без агресивна продажба. · <span>100% персонализирано за твоята ниша.</span>
+    </div>
+
+    <div class="hero-trust reveal" style="justify-content: center; margin-top: 60px; border-top: 1px solid rgba(201,168,76,0.15); padding-top: 40px;">
+      <div class="trust-item">
+        <div class="trust-num">2M+</div>
+        <div class="trust-label">Гарантирани гледания</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">90</div>
+        <div class="trust-label">Дни до резултат</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">45 мин</div>
+        <div class="trust-label">Твоето месечно ангажиране</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="logo" style="margin-bottom: 12px;">Viral Architecture System™</div>
+    <p>Инженерство на вниманието. Не гадаем — изграждаме.</p>
+    <p style="margin-top: 12px;">© 2025 Viral Architecture System™. Всички права запазени.</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger siblings
+  document.querySelectorAll('.problem-grid, .pillars, .faq-grid, .process-steps').forEach(parent => {
+    [...parent.children].forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.12}s`;
+    });
+  });
+</script>
+</body>
+</html>
